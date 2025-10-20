@@ -1,0 +1,31 @@
+@startuml
+skinparam classAttributeIconSize 0
+class FrameResult {
+  frameIndex : int
+  rollSymbols : List<String>
+  frameTotal : int
+  cumulativeTotal : int
+}
+class BowlingCLI {
+  main(args : String[]) : void
+  runAndPrint(title : String, seq : String) : void
+  scoreOne(seq : String) : void
+}
+class BowlingGUI {
+  inputField : JTextField
+  outputArea : JTextArea
+  onScore() : void
+  main(args : String[]) : void
+}
+JFrame <|-- BowlingGUI
+class BowlingGame {
+  raw : String
+  rolls : List<Integer>
+  syms : List<String>
+  parse() : void
+  scoreFrames() : List<FrameResult>
+  r(idx : int) : int
+  sym(idx : int) : String
+  formatResults(results : List<FrameResult>) : String
+}
+@enduml
